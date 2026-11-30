@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="Operation: Clean Orbit — Compliance team mission dashboard">
+  <title>Operation: Clean Orbit</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="stars stars-a"></div><div class="stars stars-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">✦</div>
+      <div>
+        <div class="eyebrow">COMPLIANCE TEAM · SPACE PROGRAM</div>
+        <div class="brand-name">MISSION CONTROL</div>
+      </div>
+      <div class="topbar-right">
+        <span id="connection-status" class="status-pill"><i></i> CONNECTING</span>
+        <button id="sign-out" class="button button-quiet hidden" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <section id="login-view" class="login-card panel">
+      <div class="login-art" aria-hidden="true">
+        <div class="planet planet-login"></div>
+        <div class="orbit orbit-login"></div>
+        <div class="mini-ship">🚀</div>
+        <div class="login-stars">✦　·　✧　　 ·　✦</div>
+      </div>
+      <div class="login-content">
+        <p class="eyebrow">RESTRICTED CREW ACCESS</p>
+        <h1>Operation:<br><span>Clean Orbit</span></h1>
+        <p class="muted">A shared mission. One crew. One clean orbit.</p>
+        <form id="login-form" class="stack">
+          <label for="email">Work email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          <button class="button button-primary" type="submit">Send secure sign-in link <span>↗</span></button>
+        </form>
+        <p id="login-message" class="form-message" role="status"></p>
+        <p class="tiny muted">Access is limited to invited team members.</p>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">TEAM MISSION · <span id="mission-date">MISSION IN PROGRESS</span></p>
+          <h1>OPERATION:<br><span>CLEAN ORBIT</span></h1>
+          <p class="hero-subtitle">One crew. One mission. One clean orbit.</p>
+          <div class="mission-state"><span class="pulse"></span><span id="mission-state-label">MISSION ACTIVE</span></div>
+        </div>
+        <div class="space-scene" aria-label="A spacecraft travelling toward a ringed planet">
+          <div class="nebula nebula-one"></div><div class="nebula nebula-two"></div>
+          <div class="planet planet-main"><div class="planet-ring"></div></div>
+          <div class="moon"></div>
+          <div class="ship-track"><div id="ship" class="ship">🚀</div></div>
+          <div class="debris debris-one">✧</div><div class="debris debris-two">·</div><div class="debris debris-three">✦</div>
+          <div class="scene-label">DESTINATION<br><b>CLEAN ORBIT</b></div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card panel"><span class="stat-label">TOTAL TARGETS</span><strong id="total-value">—</strong><span class="stat-foot">Mission scope</span></article>
+        <article class="stat-card panel stat-done"><span class="stat-label">SCANNED</span><strong id="processed-value">—</strong><span class="stat-foot">Successfully processed</span></article>
+        <article class="stat-card panel"><span class="stat-label">REMAINING</span><strong id="remaining-value">—</strong><span class="stat-foot">Still to explore</span></article>
+      </section>
+
+      <section class="panel progress-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">FLIGHT TRACKER</p><h2>Mission progress</h2></div>
+          <div class="percent" id="percent-value">0.0%</div>
+        </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <div class="progress-labels"><span>LAUNCH</span><span id="progress-count">0 of 0 users processed</span><span>DESTINATION</span></div>
+        <div class="milestones" id="milestones">
+          <div class="milestone" data-point="25"><div class="milestone-icon">◉</div><b>25%</b><span>Orbit entry</span></div>
+          <div class="milestone" data-point="50"><div class="milestone-icon">☾</div><b>50%</b><span>Halfway point</span></div>
+          <div class="milestone" data-point="75"><div class="milestone-icon">✧</div><b>75%</b><span>Final approach</span></div>
+          <div class="milestone" data-point="100"><div class="milestone-icon">✦</div><b>100%</b><span>Clean orbit</span></div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel mission-log">
+          <p class="eyebrow">MISSION LOG</p><h2>Latest telemetry</h2>
+          <div class="log-row"><span class="log-dot"></span><div><b id="last-updated">Waiting for telemetry</b><small id="updated-by">Last mission update</small></div></div>
+          <button id="refresh-data" class="button button-secondary" type="button">↻ Refresh mission data</button>
+          <p id="data-message" class="form-message" role="status"></p>
+        </article>
+        <article id="admin-panel" class="panel admin-panel hidden">
+          <div class="admin-heading"><div><p class="eyebrow">CREW COMMANDER</p><h2>Admin console</h2></div><span class="admin-tag">ADMIN</span></div>
+          <form id="admin-form" class="stack">
+            <label for="total-input">Total users to scan</label>
+            <input id="total-input" type="number" min="1" step="1" required>
+            <label for="processed-input">Users processed</label>
+            <input id="processed-input" type="number" min="0" step="1" required>
+            <button class="button button-primary" type="submit">Save mission progress <span>↗</span></button>
+          </form>
+          <p id="admin-message" class="form-message" role="status"></p>
+        </article>
+      </section>
+      <footer class="footer"><span>OPERATION: CLEAN ORBIT</span><span>TEAM PROGRESS · NOT AN INDIVIDUAL LEADERBOARD</span></footer>
+    </section>
+
+    <section id="config-error" class="panel config-error hidden">
+      <h2>Mission setup required</h2>
+      <p>Supabase connection details have not been added yet. Follow the setup guide in README.md, then update <code>config.js</code>.</p>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
